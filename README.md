@@ -2,6 +2,8 @@
 
 **Single-GPU continued pretraining (CPT), SFT, and entity-graph synthetic corpus engine** for installing post-cutoff factual knowledge into small language models (Gemma 4 E2B on one 16 GB consumer GPU).
 
+kandi-cpt is built by [Torad Labs](https://torad.ai/) and is part of the lab's [open research](https://torad.ai/research).
+
 ### Key findings (verified in `configs/`, `scripts/`, and `logs/phase_*.json`)
 
 - **Fact-triple density drives recall, not hyperparameters:** Standard fine-tuning and hyperparameter sweeps scored `0/17` on post-cutoff probes at ~80K seed tokens. Scaling an entity-graph synthetic corpus pipeline (multi-persona rewrites, faithfulness gate, confusable-entity isolation, per-fact exposure cap) to 7.18M tokens across 97 domain editions lifted cross-edition recall from ~5% chance to `57.5%` stage@1 and `59.8%` day@1 (`74.4%` single-edition) with 10% replay preserving general ability.
